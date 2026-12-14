@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 timer_config.json
 *.wav
+build/
+dist/
+*.spec

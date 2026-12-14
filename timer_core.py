@@ -4,6 +4,7 @@ import json
 import os
 import time
 import winsound
+import sys
 
 try:
     s = ctypes.windll.shcore
@@ -178,7 +179,11 @@ def get_available_melodies(notes, goku_style=True):
 
     return matched
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, "frozen", False):
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 CONFIG_FILE = os.path.join(BASE_DIR, "timer_config.json")
 
 DEFAULT_CONFIG = {
