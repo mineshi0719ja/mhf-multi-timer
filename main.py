@@ -3,6 +3,7 @@ import time
 import tkinter as tk
 from tkinter import messagebox
 from timer_core import (
+    APP_VERSION,
     is_hotkey_pressed,
     is_target_game_active,
     is_target_game_running,
@@ -23,7 +24,7 @@ TRANS_COLOR = "#010101"
 class MultiTimerApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("MultiTimer Overlay")
+        self.root.title(f"MultiTimer Overlay {APP_VERSION}")
         self.root.overrideredirect(True)
         self.root.configure(bg=TRANS_COLOR)
         self.root.minsize(WIN_W, 40)
@@ -42,7 +43,7 @@ class MultiTimerApp:
 
         lbl_title = tk.Label(
             self.hdr,
-            text="マルチタイマー (ドラッグ移動 / Ctrl+0で透過切替)",
+            text=f"MultiTimer {APP_VERSION} (ドラッグ移動 / Ctrl+0で透過切替)",
             fg="#CCCCCC",
             bg="#111111",
             font=("Meiryo UI", 8, "bold"),

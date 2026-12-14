@@ -6,6 +6,8 @@ import time
 import winsound
 import sys
 
+APP_VERSION = "v1.0.1"
+
 try:
     s = ctypes.windll.shcore
     s.SetProcessDpiAwareness(1)

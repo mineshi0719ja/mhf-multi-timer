@@ -8,6 +8,7 @@ from tkinter import (
     ttk,
 )
 from timer_core import (
+    APP_VERSION,
     HORN_NOTE_COLORS,
     SOUND_PRESETS,
     get_available_melodies,
@@ -387,7 +388,7 @@ def open_horn_builder(parent, on_add_melodies):
 
 def show_settings_dialog(root, config, on_saved):
     win = tk.Toplevel(root)
-    win.title("設定")
+    win.title(f"設定 - MultiTimer {APP_VERSION}")
     win.configure(bg="#181818")
     win.attributes("-topmost", True)
     win.grab_set()
