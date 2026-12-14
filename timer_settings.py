@@ -254,7 +254,7 @@ def open_horn_builder(parent, on_add_melodies):
 
         notes = [v_n1.get(), v_n2.get(), v_n3.get()]
         mels = get_available_melodies(notes, goku_style=v_goku.get())
-        mult = 1.5 if v_meijin.get() else 1.0
+        use_meijin = v_meijin.get()
 
         if not mels:
             tk.Label(
@@ -275,9 +275,16 @@ def open_horn_builder(parent, on_add_melodies):
         ).pack(anchor="w", pady=(0, 4))
 
         for name, seq, t1, t2, t3, is_goku_only in mels:
-            bt1 = int(t1 * mult)
-            bt2 = int(t2 * mult)
-            bt3 = int(t3 * mult)
+            if use_meijin:
+                bt1 = t1 if name == "自分強化" else int(t1 * 1.5)
+                bt2 = t2 if name == "自分強化" else int(t2 * 1.5)
+                bt3 = (
+                    t3
+                    if (name == "自分強化" or "耐性UP" in name)
+                    else int(t3 * 1.5)
+                )
+            else:
+                bt1, bt2, bt3 = t1, t2, t3
             note_list = [p.strip() for p in seq.split("→") if p.strip()]
             default_on = name != "自分強化"
             v_chk = tk.BooleanVar(value=default_on)
