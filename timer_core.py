@@ -6,7 +6,7 @@ import time
 import winsound
 import sys
 
-APP_VERSION = "v1.0.1"
+APP_VERSION = "v1.0.2"
 
 try:
     s = ctypes.windll.shcore

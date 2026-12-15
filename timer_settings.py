@@ -233,9 +233,20 @@ def open_horn_builder(parent, on_add_melodies):
     v_meijin = tk.BooleanVar(value=True)
     tk.Checkbutton(
         opt_row,
-        text="笛吹き名人（効果1.5倍）",
+        text="笛吹き名人（1.5倍）",
         variable=v_meijin,
         fg="#81D4FA",
+        bg="#181818",
+        font=FNT,
+        selectcolor="#333",
+    ).pack(side="left", padx=(0, 8))
+
+    v_fw = tk.BooleanVar(value=False)
+    tk.Checkbutton(
+        opt_row,
+        text="フィーチャーウェポン（2倍 / 重複3倍）",
+        variable=v_fw,
+        fg="#A5D6A7",
         bg="#181818",
         font=FNT,
         selectcolor="#333",
@@ -256,6 +267,15 @@ def open_horn_builder(parent, on_add_melodies):
         notes = [v_n1.get(), v_n2.get(), v_n3.get()]
         mels = get_available_melodies(notes, goku_style=v_goku.get())
         use_meijin = v_meijin.get()
+        use_fw = v_fw.get()
+        if use_meijin and use_fw:
+            mult = 3.0
+        elif use_fw:
+            mult = 2.0
+        elif use_meijin:
+            mult = 1.5
+        else:
+            mult = 1.0
 
         if not mels:
             tk.Label(
@@ -276,14 +296,13 @@ def open_horn_builder(parent, on_add_melodies):
         ).pack(anchor="w", pady=(0, 4))
 
         for name, seq, t1, t2, t3, is_goku_only in mels:
-            if use_meijin:
-                bt1 = t1 if name == "自分強化" else int(t1 * 1.5)
-                bt2 = t2 if name == "自分強化" else int(t2 * 1.5)
-                bt3 = (
-                    t3
-                    if (name == "自分強化" or "耐性UP" in name)
-                    else int(t3 * 1.5)
-                )
+            if mult > 1.0:
+                bt1 = min(600, t1 if name == "自分強化" else int(t1 * mult))
+                bt2 = min(600, t2 if name == "自分強化" else int(t2 * mult))
+                if name == "自分強化" or "耐性UP" in name:
+                    bt3 = t3
+                else:
+                    bt3 = min(600, int(t3 * mult))
             else:
                 bt1, bt2, bt3 = t1, t2, t3
             note_list = [p.strip() for p in seq.split("→") if p.strip()]
@@ -326,7 +345,7 @@ def open_horn_builder(parent, on_add_melodies):
 
             chk_items.append((v_chk, f"{name} 【{seq}】", note_list, bt1, bt2, bt3))
 
-    for v in (v_n1, v_n2, v_n3, v_goku, v_meijin):
+    for v in (v_n1, v_n2, v_n3, v_goku, v_meijin, v_fw):
         v.trace_add("write", refresh_melodies)
 
     refresh_melodies()
